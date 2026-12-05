@@ -73,7 +73,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <div class="kbwrap">
   <div class="kb" id="kb"><div class="keys" id="keys"></div></div>
-  <p class="kb-hint">← → semitone · ↑ ↓ octave · type a note name in the box</p>
+  <p class="kb-hint">swipe the clarinet or use ← → for a semitone · ↑ ↓ octave · type a note name in the box</p>
 </div>
 
 <style>
@@ -93,6 +93,10 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 4
 .figs{display:flex;flex-wrap:wrap;gap:18px}
 .fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;text-align:center;flex:none}
 .fig img{height:clamp(320px,52vh,460px);width:auto;display:block;margin:0 auto}
+.figwrap{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.fig img{-webkit-user-drag:none;pointer-events:none}
+.figs.inL{animation:inL .18s ease-out}.figs.inR{animation:inR .18s ease-out}
+@keyframes inL{from{transform:translateX(36px);opacity:.25}}@keyframes inR{from{transform:translateX(-36px);opacity:.25}}
 .fig figcaption{font-size:14px;color:#4a3f38;margin-top:8px;font-weight:600}
 .fig.alt figcaption{color:#3d7a1f}
 .legend{font-size:14px;color:var(--mut);margin-top:14px;max-width:60ch}
@@ -174,9 +178,9 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
         <button id="up" type="button">Higher →</button>
       </div>
     </div>
-    <div class="figwrap">
+    <div class="figwrap" id="fw">
       <div class="figs" id="figs"></div>
-      <p class="legend"><b>Red</b> = close the hole or press the key; everything else stays open. Fingerings are for written pitch and are the same on every clarinet in the family.</p>
+      <p class="legend">Swipe the clarinet left or right to move up or down a semitone. <b>Red</b> = close the hole or press the key; everything else stays open. Fingerings are for written pitch and are the same on every clarinet in the family.</p>
     </div>
   </section>
 </main>
@@ -226,7 +230,7 @@ function render(scroll){
   $('cc').textContent=full(c)+(BLACK.includes(c%12)?' / '+full(c,1):'')+' ('+({'-2':'B♭ clarinet','-3':'A clarinet','3':'E♭ clarinet','-14':'bass clarinet'})[String(tr)]+')';
   $('rg').textContent=reg(cur);
   $('st').src=e.staff;
-  $('figs').innerHTML=e.f.map((s,i)=>`<figure class="fig${i?' alt':''}"><img src="${s}" alt="${i?'Alternate':'Standard'} fingering for written ${full(cur)}"><figcaption>${i?'Alternate':'Standard'}</figcaption></figure>`).join('');
+  $('figs').innerHTML=e.f.map((s,i)=>`<figure class="fig${i?' alt':''}"><img src="${s}" draggable="false" alt="${i?'Alternate':'Standard'} fingering for written ${full(cur)}"><figcaption>${i?'Alternate':'Standard'}</figcaption></figure>`).join('');
   document.querySelectorAll('#keys .on').forEach(b=>b.classList.remove('on'));
   const kb=document.querySelector(`#keys [data-d="${d}"]`);
   if(kb){kb.classList.add('on'); if(scroll){const w=$('kb'); const r=kb.offsetLeft-w.clientWidth/2+17; w.scrollTo({left:r,behavior:'smooth'});}}
@@ -266,6 +270,22 @@ document.addEventListener('keydown',ev=>{
   if(k){ev.preventDefault(); const n=cur+k; if(n>=LO&&n<=HI) go(n);}
   else if(/^[a-gA-G]$/.test(ev.key)&&!ev.metaKey&&!ev.ctrlKey){$('q').focus();}
 });
+// swipe on the fingering: left = up a semitone, right = down
+{
+  const fw=$('fw'); let sx=null, sy=0, pid=null;
+  const slide=dir=>{const f=$('figs'); f.classList.remove('inL','inR'); void f.offsetWidth; f.classList.add(dir>0?'inL':'inR');};
+  fw.addEventListener('pointerdown',e=>{if(!e.isPrimary)return; sx=e.clientX; sy=e.clientY; pid=e.pointerId;});
+  const end=e=>{
+    if(sx===null||e.pointerId!==pid) return;
+    const dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+    if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5) return;
+    const step=dx<0?1:-1, n=cur+step;
+    if(n<LO||n>HI) return;
+    go(n); slide(step);
+  };
+  fw.addEventListener('pointerup',end);
+  fw.addEventListener('pointercancel',()=>{sx=null;});
+}
 buildKeys(); render(true);
 }
 </script>
