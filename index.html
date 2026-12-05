@@ -50,11 +50,11 @@ button,input,select{font:inherit;color:inherit}
       <button id="mW" type="button" aria-pressed="true">Written</button>
       <button id="mC" type="button" aria-pressed="false">Concert</button>
     </div>
-    <select id="ins" aria-label="Clarinet in">
-      <option value="-2">B♭ clarinet</option>
-      <option value="-3">A clarinet</option>
-      <option value="3">E♭ clarinet</option>
-      <option value="-14">B♭ bass clarinet</option>
+    <select id="ins" aria-label="Clarinet in" title="Clarinet in">
+      <option value="-2">B♭</option>
+      <option value="-3">A</option>
+      <option value="3">E♭</option>
+      <option value="-14">Bass B♭</option>
     </select>
   </div>
   <div class="err" id="err" aria-live="polite"></div>
@@ -97,8 +97,64 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 4
 .fig.alt figcaption{color:#3d7a1f}
 .legend{font-size:14px;color:var(--mut);margin-top:14px;max-width:60ch}
 .legend b{color:var(--red)}
-@media(max-width:640px){.card{grid-template-columns:1fr;grid-template-areas:"info" "figs" "extra";grid-template-rows:auto}.info{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center;margin-bottom:14px}.name{font-size:60px;grid-row:span 2}.enh{margin:0 0 4px;font-size:15px}.meta{margin:0;font-size:14px}.figs{justify-content:center;gap:10px}.fig{padding:10px 8px 6px}.fig img{height:min(58vh,400px)}.extra{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.extra .nav{margin:0;flex:1 1 200px}}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px}
+
+/* PHONE: one screen, no scrolling. Header and keyboard shrink, the fingering takes all the height left. */
+@media (max-width:640px){
+  html,body{height:100%}
+  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .top{padding:8px 10px 0}
+  .top h1{display:none}
+  .row{gap:6px;flex-wrap:nowrap}
+  .search{flex:1 1 0}
+  .seg{flex:none}.seg button{white-space:nowrap}
+  .search input{width:100%;height:40px}
+  .seg button{height:40px;padding:0 8px;font-size:14px}
+  .top select{height:40px;font-size:14px;padding:0 4px}
+  .err{min-height:0;margin:0;font-size:13px}.err:empty{display:none}
+  .kbwrap{padding:6px 0 8px;flex:none}
+  .kb{padding:0 8px}
+  .keys,.w{height:96px}.w{width:30px;font-size:10px;padding-bottom:3px}.b{width:19px;height:60px}
+  .kb-hint,footer,.legend{display:none}
+  main{flex:1 1 auto;min-height:0;padding:8px 10px 10px;display:flex;margin:0;width:100%}
+  .card{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;min-height:0}
+  .info{display:flex;align-items:center;gap:12px;flex:none}
+  .name{font-size:44px;letter-spacing:0}
+  .enh{display:none}
+  .meta{margin:0;font-size:13px;gap:0 10px;line-height:1.35}
+  .figwrap{flex:1 1 auto;min-height:0;display:flex}
+  .figs{flex:1 1 auto;min-height:0;display:flex;flex-wrap:nowrap;justify-content:center;gap:8px}
+  .fig{min-height:0;display:flex;flex-direction:column;padding:6px 6px 4px;border-radius:10px;flex:0 1 auto}
+  .fig img{flex:1 1 auto;min-height:0;height:auto;max-height:100%;width:auto;max-width:100%;object-fit:contain}
+  .fig figcaption{margin-top:2px;font-size:12px}
+  .extra{flex:none;order:3;display:flex;gap:8px;align-items:center}
+  .figwrap{order:2}
+  .staff{padding:3px 6px;border-radius:8px}.staff img{height:46px}
+  .nav{margin:0;flex:1}.nav button{height:50px;white-space:nowrap;font-size:15px}
+}
+/* PHONE LANDSCAPE: keyboard on top, note info left, fingering right, all in view */
+@media (max-height:520px) and (orientation:landscape){
+  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .top{padding:6px 12px 0}.top h1{font-size:17px}
+  .row{flex-wrap:nowrap;gap:8px}
+  .search input,.seg button,.top select{height:36px}
+  .err{min-height:0;margin:0;font-size:13px}.err:empty{display:none}
+  .kbwrap{padding:4px 0 6px;flex:none}
+  .keys,.w{height:76px}.w{font-size:10px;padding-bottom:2px}.b{height:48px}
+  .kb-hint,footer,.legend,.enh{display:none}
+  main{flex:1 1 auto;min-height:0;padding:6px 12px 8px;max-width:none;display:flex;margin:0;width:100%}
+  .card{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"info figs" "extra figs";grid-template-rows:auto 1fr;gap:6px 20px;align-items:start}
+  .name{font-size:42px}
+  .meta{font-size:13px;margin:4px 0 0;gap:0 10px;line-height:1.35}
+  .extra .staff{display:none}
+  .nav{margin-top:8px}.nav button{height:44px;white-space:nowrap}
+  .figwrap{height:100%;min-height:0;display:flex}
+  .figs{flex:1;min-height:0;flex-wrap:nowrap;gap:10px}
+  .fig{height:100%;min-height:0;display:flex;flex-direction:column;padding:6px 8px 4px}
+  .fig img{flex:1 1 auto;min-height:0;height:auto;width:auto;max-width:100%;object-fit:contain}
+  .fig figcaption{margin-top:2px;font-size:12px}
+}
+@media (max-width:360px){.seg button{padding:0 6px;font-size:13px}}
 </style>
 <main>
   <section class="card" aria-live="polite">
@@ -167,7 +223,7 @@ function render(scroll){
   $('enh').textContent=(black?'also '+full(d,!flat)+' · ':'')+(concert?'concert pitch':'written pitch');
   $('wr').textContent=full(cur)+(BLACK.includes(cur%12)?' / '+full(cur,1):'');
   const c=cur+tr;
-  $('cc').textContent=full(c)+(BLACK.includes(c%12)?' / '+full(c,1):'')+' ('+$('ins').selectedOptions[0].textContent+')';
+  $('cc').textContent=full(c)+(BLACK.includes(c%12)?' / '+full(c,1):'')+' ('+({'-2':'B♭ clarinet','-3':'A clarinet','3':'E♭ clarinet','-14':'bass clarinet'})[String(tr)]+')';
   $('rg').textContent=reg(cur);
   $('st').src=e.staff;
   $('figs').innerHTML=e.f.map((s,i)=>`<figure class="fig${i?' alt':''}"><img src="${s}" alt="${i?'Alternate':'Standard'} fingering for written ${full(cur)}"><figcaption>${i?'Alternate':'Standard'}</figcaption></figure>`).join('');
