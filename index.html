@@ -81,8 +81,8 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 40px}
-.card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"info figs" "extra figs" ". figs";grid-template-rows:auto auto 1fr;gap:0 clamp(18px,3vw,40px);align-items:start}
-.info{grid-area:info}.extra{grid-area:extra}.figwrap{grid-area:figs}
+.card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"info figs" "keep figs" "extra figs" ". figs";grid-template-rows:auto auto auto 1fr;gap:0 clamp(18px,3vw,40px);align-items:start}
+.info{grid-area:info}.extra{grid-area:extra}.keep{grid-area:keep}.figwrap{grid-area:figs}
 .name{font:700 clamp(64px,10vw,104px)/1 Fraunces,Georgia,serif;margin:0;letter-spacing:-1px}
 .name sub{font-size:.42em;vertical-align:baseline;font-weight:500;color:var(--mut);margin-left:2px}
 .enh{color:var(--mut);font-size:17px;margin:6px 0 14px}
@@ -110,7 +110,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 4
 .tnote{margin:14px 0 0;padding-left:1.1em;font-size:14px;max-width:70ch;color:var(--ink)}.tnote:empty{display:none}.tnote li{margin:3px 0}.tnote b{color:#1f5fa8}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tnote b{color:#8fb8ea}}
 
-.keep{margin:14px 0 0;max-width:70ch;font-size:14px;border-left:3px solid #1f5fa8;padding:4px 0 4px 10px}.keep b{color:#1f5fa8;margin-right:4px}
+.keep{margin:0 0 18px;max-width:70ch;font-size:14px;border-left:3px solid #1f5fa8;padding:4px 0 4px 10px}.keep b{color:#1f5fa8;margin-right:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .keep b{color:#8fb8ea}}
 footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px}
 
@@ -133,7 +133,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
   .keys,.w{height:96px}.keys{--ww:30px;--bw:19px}.w{font-size:10px;padding-bottom:3px}.b{height:60px}
   .kb-hint,footer,.legend{display:none}
   .tk{margin:0;height:36px;padding:0 10px;font-size:13px;flex:none}
-  .figwrap{flex-direction:column}.keep{flex:none;margin:4px 0 0;font-size:12px;line-height:1.3;padding:2px 0 2px 8px}.figwrap.trk .figs{flex:1 1 auto}
+  .figwrap{flex-direction:column}.keep{flex:none;order:3;margin:0;font-size:12px;line-height:1.3;padding:2px 0 2px 8px}.figwrap.trk .figs{flex:1 1 auto}
   .tnote{flex:none;margin:4px 0 0;font-size:12px;line-height:1.3;max-height:5.2em;overflow:auto;padding-left:1em}
   main{flex:1 1 auto;min-height:0;padding:8px 10px 10px;display:flex;margin:0;width:100%}
   .card{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;min-height:0}
@@ -146,7 +146,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
   .fig{min-height:0;display:flex;flex-direction:column;padding:6px 6px 4px;border-radius:10px;flex:0 1 auto}
   .fig img{flex:1 1 auto;min-height:0;height:auto;max-height:100%;width:auto;max-width:100%;object-fit:contain}
   .fig figcaption{margin-top:2px;font-size:12px}
-  .extra{flex:none;order:3;display:flex;gap:8px;align-items:center}
+  .extra{flex:none;order:4;display:flex;gap:8px;align-items:center}
   .figwrap{order:2}
   .staff{padding:3px 6px;border-radius:8px}.staff img{height:46px}
   .nav{margin:0;flex:1}.nav button{height:50px;white-space:nowrap;font-size:15px}
@@ -160,10 +160,11 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
   .err{min-height:0;margin:0;font-size:13px}.err:empty{display:none}
   .kbwrap{padding:4px 0 6px;flex:none}
   .keys,.w{height:76px}.w{font-size:10px;padding-bottom:2px}.b{height:48px}
-  .kb-hint,footer,.legend,.enh,.tnote,.keep{display:none}
+  .kb-hint,footer,.legend,.enh,.tnote{display:none}
+  .keep{margin:6px 0 0;font-size:12px;line-height:1.3;padding:2px 0 2px 8px;max-width:30ch}
   .tk{height:36px;margin:6px 0 0}
   main{flex:1 1 auto;min-height:0;padding:6px 12px 8px;max-width:none;display:flex;margin:0;width:100%}
-  .card{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"info figs" "extra figs";grid-template-rows:auto 1fr;gap:6px 20px;align-items:start}
+  .card{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"info figs" "keep figs" "extra figs";grid-template-rows:auto auto 1fr;gap:6px 20px;align-items:start}
   .name{font-size:42px}
   .meta{font-size:13px;margin:4px 0 0;gap:0 10px;line-height:1.35}
   .extra .staff{display:none}
@@ -174,6 +175,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
   .fig img{flex:1 1 auto;min-height:0;height:auto;width:auto;max-width:100%;object-fit:contain}
   .fig figcaption{margin-top:2px;font-size:12px}
 }
+@media (max-height:449px) and (orientation:landscape){.keep{display:none}}
 @media (max-width:360px){.seg button{padding:0 6px;font-size:13px}}
 </style>
 <main>
@@ -188,6 +190,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
         <dt>Register</dt><dd id="rg"></dd>
       </dl>
     </div>
+    <p class="keep" id="kp" hidden></p>
     <div class="extra">
       <div class="staff"><img id="st" alt="Written note on the staff"></div>
       <div class="nav">
@@ -198,7 +201,6 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
     <div class="figwrap" id="fw">
       <div class="figs" id="figs"></div>
       <ul class="tnote" id="tn"></ul>
-      <p class="keep" id="kp" hidden></p>
       <p class="legend">Swipe the clarinet left or right to move up or down a semitone. The sound plays the concert pitch your clarinet actually produces; tap the staff to hear it again. <b>Red</b> = close the hole or press the key; everything else stays open. Fingerings are for written pitch and are the same on every clarinet in the family. On the throat tones (F♯4 to B♭4), <b>Break shortcuts</b> shows right-hand-down and resonance fingerings: put down the clarion note's right-hand fingers before you cross, so only the left hand moves. They also pull the sharp throat tones down a little.</p>
     </div>
   </section>
