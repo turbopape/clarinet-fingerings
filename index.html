@@ -56,6 +56,10 @@ button,input,select{font:inherit;color:inherit}
 .snd{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #5a473b;background:#1a120e;color:#f3ebe3;cursor:pointer;display:grid;place-items:center;padding:0}
 .snd .x{display:none}.snd[aria-pressed=false]{color:#8c7d71}.snd[aria-pressed=false] .w1{display:none}.snd[aria-pressed=false] .x{display:block}
 .top .lnk{color:#f3ebe3;font-weight:600;min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.learn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px max(4vw,14px);background:#1f7a3f;color:#fff;text-decoration:none;font-size:16px;line-height:1.2}.learn b{font-weight:700}.learn .more{margin-left:8px}.learn svg{flex:none}.learn .ar{font-size:20px}.learn:hover{background:#196634}.learn:focus-visible{outline-color:#fff;outline-offset:-5px}
+.top .lnk{text-decoration:none;background:#1f7a3f;color:#fff;border-radius:10px;padding:0 14px;white-space:nowrap;flex:none}body:not(.basics) .top .lnk,body.basics .learn{display:none}
+@media (max-width:640px){.learn{flex:none;min-height:44px;padding:4px 12px;font-size:15px}.learn .more,body.basics .top h1 span{display:none}}
+@media (max-height:520px) and (orientation:landscape){.learn{display:none}body:not(.basics) .top .lnk{display:flex}body:not(.basics) .top h1{display:none}}
 .err{color:#ffb4b4;font-size:14px;min-height:1.4em;width:100%;max-width:1240px;margin:4px auto 0}
 </style>
 <header class="top">
@@ -216,6 +220,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 @media (max-height:449px) and (orientation:landscape){.keep{display:none}}
 @media (max-width:360px){.seg button{padding:0 6px;font-size:13px}}
 </style>
+<a class="learn" href="#hands"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6.5C9.5 4.6 6.3 4.2 3 4.6v13.6c3.3-.4 6.5 0 9 1.9 2.5-1.9 5.7-2.300 9-1.9V4.6c-3.3-.4-6.5 0-9 1.9zm0 0v13.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span><b>Learn the basics</b><span class="more"> Finger pads, rolling the left index, rocking the left thumb</span></span><span class="ar" aria-hidden="true">→</span></a>
 <main>
   <section class="card" aria-live="polite">
     <div class="info">
@@ -240,7 +245,7 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
         <div class="two" role="group" aria-label="Show as"><button id="vC" type="button" aria-pressed="true">Chart</button><button id="v3" type="button" aria-pressed="false">3D hands</button></div>
         <button id="tk" class="tk" type="button" aria-pressed="false" hidden title="Throat-tone shortcuts for crossing the break"></button>
         <button id="eb" class="tk ebk" type="button" aria-pressed="false" aria-label="Clarinet with a left-hand E flat lever" title="For 18-key clarinets with a left-hand E♭ lever"><span class="lg">Left E♭ lever</span><span class="sm">+E♭</span></button>
-        <a href="#hands" aria-label="Hand position basics">Basics</a>
+
       </div>
       <div class="three" id="three" hidden>
         <div class="host" id="hostN"><div class="pick" id="pick" role="group" aria-label="Which fingering"></div></div>
@@ -262,6 +267,18 @@ footer{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:0 
 .cards button{margin-top:auto;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:600;cursor:pointer}
 .wd{fill:#2b211d}.sv{fill:#cfc8c3;stroke:#6b625d;stroke-width:2}.sk{fill:#dfa981;stroke:#7d4b30;stroke-width:6;stroke-linejoin:round}.nl{fill:none;stroke:#fbe9e0;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
 .air{fill:none;stroke:#e0162f;stroke-width:13;stroke-linecap:round}.air.in{stroke:#1f5fa8}.ok{stroke:#2f8f4e;stroke-width:15;stroke-linecap:round}
+.lesson{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px clamp(18px,3vw,36px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(24px,4vw,44px);margin-top:clamp(18px,3vw,34px)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.jump button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:none;font-weight:600;cursor:pointer}
+.pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pair figure{margin:0;background:var(--card);border:2px solid var(--c);border-radius:14px;overflow:hidden}.pair .good{--c:#2f8f4e}.pair .bad{--c:#c8102e}
+.pair svg{display:block;width:100%;background:#dcebe9}.pair figcaption{display:flex;gap:10px;padding:12px 14px;font-size:15px;line-height:1.45}.pair i{font:700 15px/1 Inter,system-ui,sans-serif;background:var(--c);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none}
+.sk.pale{fill:#e9c3a5}.nl2{fill:#f8e2d6;stroke:#b98568;stroke-width:3}.hl{fill:#0b0908}.rg{fill:#cfc8c3}.gh{fill:none;stroke:#1f5fa8;stroke-width:6;stroke-dasharray:16 12}.dt{fill:#e0162f;stroke:#fff;stroke-width:9}.lb{font:700 50px Inter,system-ui,sans-serif;fill:#1d1612}
+#hands .lesson .host{height:min(70vh,600px);border-radius:14px;background:radial-gradient(circle at 50% 38%,#7cb0ad,#3b7174 85%)}
+.story{display:grid;gap:12px}.story ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li button{width:100%;text-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;line-height:1.42;font-size:15px}
+.story li b{font-size:16px}.story li em{font-style:normal;font-weight:600;color:var(--mut);white-space:nowrap}.story li span{grid-column:1/-1}.story li button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.story li.no b{color:var(--bad)}.story li.no button[aria-pressed=true]{border-color:#c8102e;box-shadow:inset 0 0 0 1.5px #c8102e}
+.story .go{min-height:46px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}#hands .pr{font-size:15px;line-height:1.5}
+@media (max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}#hands .lesson .host{height:40vh;height:40svh;min-height:270px;position:sticky;top:6px;z-index:3;box-shadow:0 0 0 6px var(--bg)}.story li{scroll-margin-top:calc(max(40vh,270px) + 20px);scroll-margin-bottom:10px}}
+@media (max-width:560px){.pair{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-height:520px) and (orientation:landscape){.lesson{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#hands .lesson .host{height:calc(100svh - 16px);min-height:220px;top:8px}}
 #hands .cut{color:var(--mut);font-size:14px;margin:-4px 0 14px}
 #hands h2{font:700 clamp(30px,4vw,44px)/1.05 Fraunces,Georgia,serif;margin:0}
 #hands p{margin:0}.pan{display:grid;gap:14px}
@@ -280,9 +297,9 @@ body.basics .top{padding-bottom:10px}body.basics .err{display:none}body.basics .
 @media (max-height:520px) and (orientation:landscape){body.basics{display:block;height:auto;overflow-y:auto}#hands{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#hands .host{height:calc(100svh - 80px);min-height:220px;position:sticky;top:8px}}
 </style>
 <section id="hands" aria-label="Hand position">
-  <header class="lead"><h2>Hand position</h2><p>Cover the holes with the <b>soft pads</b> of curved, relaxed fingers. Two habits break the seal: standing on the fingertips, and pressing with flat fingers.</p></header>
+  <header class="lead"><h2>Hand position</h2><p>Cover the holes with the <b>soft pads</b> of curved, relaxed fingers. Two habits break the seal: standing on the fingertips, and pressing with flat fingers.</p><nav class="jump" aria-label="On this page"><button type="button" data-go="cards1">Finger pads</button><button type="button" data-go="index">Left wrist and index</button><button type="button" data-go="thumb">Left thumb</button></nav></header>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="aho" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0162f"/></marker><marker id="ahi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker></defs></svg>
-  <div class="cards">
+  <div class="cards" id="cards1">
     <article class="good"><svg viewBox="-290 -590 1040 715" role="img" aria-label="Cut through the clarinet: the finger pad lies over the hole and seals it"><path class="wd" d="M145 11L143 25L140 39L135 52L130 65L123 78L114 89L105 100L95 110L83 119L71 126L59 133L45 138L32 141L18 144L4 145L-11 145L-25 143L-39 140L-52 135L-65 130L-78 123L-89 114L-100 105L-110 95L-119 83L-126 71L-133 59L-138 45L-141 32L-144 18L-145 4L-145 -11L-142 -28L-138 -45L-131 -62L-123 -78L-112 -92L-100 -105L-86 -116L-74 -125L-74 -172L-38 -172L-38 -66L-50 -58L-59 -48L-66 -37L-72 -26L-75 -13L-76 -0L-75 13L-72 26L-63 42L-52 55L-37 66L-22 73L-4 76L13 75L29 70L45 61L58 50L68 34L74 17L76 -2L73 -20L69 -31L65 -39L54 -54L47 -60L38 -66L38 -172L74 -172L74 -125L89 -114L105 -100L116 -86L128 -68L137 -49L141 -32L145 -11Z"/><rect class="sv" x="-66" y="-178" width="17" height="11" rx="3"/><rect class="sv" x="49" y="-178" width="17" height="11" rx="3"/><path class="sk" d="M-88 -270L101 -336L108 -339L281 -522L290 -530L301 -537L313 -542L326 -546L341 -547L354 -546L366 -544L378 -539L390 -533L400 -525L409 -515L671 -181L688 -163L695 -152L700 -143L945 408L949 420L952 434L955 453L955 467L952 487L947 506L939 523L932 535L920 551L910 560L895 572L883 579L871 585L859 589L840 593L827 595L813 595L794 592L780 589L768 585L751 576L740 569L729 560L716 546L708 535L698 518L691 500L518 -60L515 -66L338 -316L333 -320L325 -322L316 -321L310 -318L195 -217L183 -209L172 -204L75 -181L69 -179L58 -172L38 -172L38 -166L-26 -151L-38 -150L-38 -172L-74 -172L-74 -152L-88 -156L-101 -164L-110 -172L-117 -182L-122 -193L-125 -204L-126 -217L-124 -229L-120 -240L-113 -250L-101 -262Z"/><path class="nl" d="M-9 -294L-47 -283L-84 -273L-101 -264L-114 -251L-121 -238"/><path class="ok" d="M-74 -172H74"/><path class="air in" d="M0 30V-105" marker-end="url(#ahi)"/></svg><div><h3><i>✓</i>Finger pads</h3><p>The finger curves, then its last joint lies almost flat. The pad covers the hole and spills past the rim all round, so the air stays in.</p><p><b>Check:</b> press for a few seconds, then look. You should see a full ring printed on the pad.</p><button type="button" data-see="pads">See it in 3D</button></div></article>
     <article class="bad"><svg viewBox="-290 -590 1040 715" role="img" aria-label="Cut through the clarinet: a steep fingertip covers only part of the hole and air escapes"><path class="wd" d="M145 11L143 25L140 39L135 52L130 65L123 78L114 89L105 100L95 110L83 119L71 126L59 133L45 138L32 141L18 144L4 145L-11 145L-25 143L-39 140L-52 135L-65 130L-78 123L-89 114L-100 105L-110 95L-119 83L-126 71L-133 59L-138 45L-141 32L-144 18L-145 4L-145 -11L-142 -28L-138 -45L-131 -62L-123 -78L-112 -92L-100 -105L-86 -116L-74 -125L-74 -172L-38 -172L-38 -66L-50 -58L-59 -48L-66 -37L-72 -26L-75 -13L-76 -0L-75 13L-72 26L-63 42L-52 55L-37 66L-22 73L-4 76L13 75L29 70L45 61L58 50L68 34L74 17L76 -2L73 -20L69 -31L65 -39L54 -54L47 -60L38 -66L38 -172L74 -172L74 -125L89 -114L105 -100L116 -86L128 -68L137 -49L141 -32L145 -11Z"/><rect class="sv" x="-66" y="-178" width="17" height="11" rx="3"/><rect class="sv" x="49" y="-178" width="17" height="11" rx="3"/><path class="sk" d="M-18 -233L35 -447L40 -459L45 -468L53 -477L62 -484L74 -492L87 -496L356 -565L373 -566L391 -564L410 -556L424 -546L433 -538L441 -529L675 -179L693 -156L701 -142L945 408L949 420L952 434L955 453L955 467L952 487L947 505L942 518L933 535L924 546L911 560L901 568L889 576L872 585L859 589L840 593L827 595L813 595L794 592L780 589L768 585L751 576L739 568L725 556L716 546L707 535L698 518L691 500L516 -65L344 -355L333 -374L329 -379L323 -382L319 -383L310 -383L166 -360L157 -356L152 -352L150 -347L73 -193L69 -187L63 -181L57 -176L50 -172L38 -172L38 -169L37 -168L22 -169L8 -173L-4 -181L-13 -192L-18 -205L-20 -219Z"/><path class="nl" d="M8 -306L-6 -268L-19 -233L-21 -218L-19 -204L-14 -192"/><path class="air" d="M-10 30V-90C-12 -170 -50 -225 -150 -262" marker-end="url(#aho)"/></svg><div><h3><i>✗</i>Piano tips</h3><p>The last joint stands up, as on a piano. Only the narrow tip touches, so air slips out beside it: squeaks, or a note that won’t speak.</p><p><b>Fix:</b> let the last joint lie down until you feel the whole rim under the pad.</p><button type="button" data-see="tips">See it in 3D</button></div></article>
     <article class="bad"><svg viewBox="-290 -590 1040 715" role="img" aria-label="Cut through the clarinet: a flat finger has its joint over the hole and air escapes on both sides"><path class="wd" d="M145 11L143 25L140 39L135 52L130 65L123 78L114 89L105 100L95 110L83 119L71 126L59 133L45 138L32 141L18 144L4 145L-11 145L-25 143L-39 140L-52 135L-65 130L-78 123L-89 114L-100 105L-110 95L-119 83L-126 71L-133 59L-138 45L-141 32L-144 18L-145 4L-145 -11L-142 -28L-138 -45L-131 -62L-123 -78L-112 -92L-100 -105L-86 -116L-74 -125L-74 -172L-38 -172L-38 -66L-50 -58L-59 -48L-66 -37L-72 -26L-75 -13L-76 -0L-75 13L-72 26L-63 42L-52 55L-37 66L-22 73L-4 76L13 75L29 70L45 61L58 50L68 34L74 17L76 -2L73 -20L69 -31L65 -39L54 -54L47 -60L38 -66L38 -172L74 -172L74 -125L89 -114L105 -100L116 -86L128 -68L137 -49L141 -32L145 -11Z"/><rect class="sv" x="-66" y="-178" width="17" height="11" rx="3"/><rect class="sv" x="49" y="-178" width="17" height="11" rx="3"/><path class="sk" d="M-178 -189L-197 -195L-206 -200L-215 -208L-222 -216L-227 -225L-231 -237L-233 -247L-233 -258L-230 -270L-226 -280L-221 -288L-212 -297L-203 -305L-192 -309L-183 -312L-172 -313L49 -314L337 -304L775 -226L804 -223L818 -219L832 -213L845 -205L856 -195L868 -181L875 -168L1120 384L1126 402L1128 415L1130 428L1130 441L1128 455L1126 468L1120 486L1114 498L1107 510L1095 525L1085 535L1070 548L1053 557L1040 562L1022 567L1008 569L989 570L975 568L955 564L938 557L925 551L910 540L899 530L887 516L876 498L868 480L709 -32L705 -39L700 -43L691 -46L314 -133L95 -160L99 -166L100 -171L97 -178L92 -183L83 -189L72 -193L60 -197L43 -200L21 -203L-2 -204L-28 -203L-50 -200L-72 -195L-87 -189L-97 -182L-103 -174L-157 -180L-166 -183Z"/><path class="nl" d="M-93 -310L-133 -312L-171 -314L-189 -311L-206 -303L-218 -293"/><path class="air" d="M-8 30V-110C-12 -176 -60 -184 -215 -176" marker-end="url(#aho)"/><path class="air" d="M12 30V-110C16 -174 50 -184 150 -168" marker-end="url(#aho)"/></svg><div><h3><i>✗</i>Too flat</h3><p>The knuckles collapse and the finger reaches too far. The hole ends up under the joint, which is bony and creased, so it leaks. Fast notes get clumsy too.</p><p><b>Fix:</b> bring back the C shape and draw the finger back until the pad is on the hole.</p><button type="button" data-see="flat">See it in 3D</button></div></article>
@@ -299,6 +316,18 @@ body.basics .top{padding-bottom:10px}body.basics .err{display:none}body.basics .
     <a class="cta" id="try" href="#finder">Now play a note</a>
     <small>Drag to turn, pinch to zoom. Keywork and hand proportions are simplified. Based on published teaching notes from the International Clarinet Association, the University of North Texas and Yamaha.</small>
   </div>
+  <section class="lesson" id="index">
+    <header class="lead"><h2>Left wrist and index: roll, don’t jump</h2><p>Your left index has three jobs: its own hole, the A key and the G♯ key just above it. There is no time to travel between them. So the wrist sets the hand at a slant that puts all three within <b>one small roll</b>.</p></header>
+    <div class="pair"><figure class="good"><svg viewBox="-330 -430 1060 690" role="img" aria-label="Front view: the left index crosses the clarinet at a slant, with the A and G sharp keys beside it"><rect class="wd" x="-145" y="-560" width="290" height="960"/><circle class="rg" cx="0" cy="-0" r="54"/><circle class="hl" cx="0" cy="-0" r="38"/><path class="sv" d="M-4 -560H14V-270H-4Z"/><path class="sv" d="M5 -280L7 -279L10 -273L36 -185L41 -160L41 -149L38 -127L31 -110L21 -97L16 -93L5 -90L-6 -93L-11 -97L-21 -110L-28 -127L-31 -149L-31 -160L-26 -185L0 -273L3 -279Z"/><path class="sv" d="M142 -560H160V-310H142Z"/><path class="sv" d="M150 -325L153 -322L156 -312L173 -242L178 -218L180 -194L177 -172L171 -155L163 -142L159 -138L150 -135L141 -138L137 -142L129 -155L123 -172L120 -194L122 -218L127 -242L144 -312L147 -322Z"/><path class="sk pale" d="M-32 394L-42 395L-54 394L-65 392L-74 388L-83 381L-91 374L-97 365L-102 356L-105 346L-106 336L-106 325L-103 315L-99 304L-93 294L-86 287L-77 280L330 40L589 -109L606 -115L625 -118L640 -117L659 -114L676 -107L692 -96L703 -85L714 -71L722 -53L727 -35L728 -16L725 3L719 21L709 38L696 52L681 64L410 192L-18 389Z"/><path class="sk" d="M550 -80L512 -251L510 -266L511 -280L514 -299L520 -313L529 -329L540 -341L554 -353L568 -361L585 -367L601 -370L619 -370L635 -367L652 -361L666 -353L680 -341L690 -330L698 -318L979 216L986 232L992 248L997 265L999 283L1000 300L999 318L996 336L992 353L983 377L974 393L965 418L953 439L939 457L927 469L909 483L895 491L866 503L835 509L804 509L773 503L744 491L718 473L696 451L679 425L672 411L665 392L657 377L650 360L639 316L533 4L530 -20L532 -40L539 -62Z"/><path class="sk" d="M-82 -30L324 -237L577 -362L596 -367L615 -368L634 -365L652 -358L669 -348L683 -335L694 -320L702 -303L707 -284L708 -266L706 -250L701 -233L694 -219L683 -205L669 -192L656 -183L390 -79L-25 79L-37 82L-48 82L-60 80L-72 76L-82 70L-90 64L-98 54L-103 44L-107 32L-108 20L-107 9L-103 -3L-99 -12L-91 -22Z"/><path class="nl2" d="M-87 38L-79 52L-71 58L-60 61L-54 60L-39 56L-14 45L-7 41L3 33L8 23L9 18L8 7L0 -11L-3 -16L-12 -22L-22 -24L-28 -24L-43 -20L-68 -9L-75 -5L-85 4L-91 13L-92 18L-90 29Z"/><circle class="dt" cx="0" cy="-0" r="36"/><path class="gh" d="M5 -280L7 -279L10 -273L36 -185L41 -160L41 -149L38 -127L31 -110L21 -97L16 -93L5 -90L-6 -93L-11 -97L-21 -110L-28 -127L-31 -149L-31 -160L-26 -185L0 -273L3 -279Z"/><path class="gh" d="M150 -325L153 -322L156 -312L173 -242L178 -218L180 -194L177 -172L171 -155L163 -142L159 -138L150 -135L141 -138L137 -142L129 -155L123 -172L120 -194L122 -218L127 -242L144 -312L147 -322Z"/><path class="air in" d="M-95 60C-190 30 -190 -70 -85 -100" marker-end="url(#ahi)"/><text class="lb" x="-175" y="-205" text-anchor="end">A</text><text class="lb" x="215" y="-265">G♯</text></svg><figcaption><i>✓</i><span><b>At a slant.</b> The knuckle sits higher than the fingertip, so the side of the finger already rests beside both keys.</span></figcaption></figure><figure class="bad"><svg viewBox="-330 -430 1060 690" role="img" aria-label="Front view: the left index lies straight across, so the keys are out of reach and it has to jump"><rect class="wd" x="-145" y="-560" width="290" height="960"/><circle class="rg" cx="0" cy="-0" r="54"/><circle class="hl" cx="0" cy="-0" r="38"/><path class="sv" d="M-4 -560H14V-270H-4Z"/><path class="sv" d="M5 -280L7 -279L10 -273L36 -185L41 -160L41 -149L38 -127L31 -110L21 -97L16 -93L5 -90L-6 -93L-11 -97L-21 -110L-28 -127L-31 -149L-31 -160L-26 -185L0 -273L3 -279Z"/><path class="sv" d="M142 -560H160V-310H142Z"/><path class="sv" d="M150 -325L153 -322L156 -312L173 -242L178 -218L180 -194L177 -172L171 -155L163 -142L159 -138L150 -135L141 -138L137 -142L129 -155L123 -172L120 -194L122 -218L127 -242L144 -312L147 -322Z"/><path class="sk pale" d="M-60 246L371 242L630 242L644 243L663 248L680 256L695 267L708 281L718 298L725 316L728 335L727 354L722 373L716 387L706 402L695 413L681 424L663 432L649 436L630 438L363 413L-59 369L-68 367L-80 362L-90 355L-98 347L-105 336L-109 326L-112 314L-112 302L-109 290L-106 281L-99 270L-91 261L-82 255L-71 249Z"/><path class="sk" d="M520 143L514 129L511 114L510 96L512 81L516 66L524 49L532 37L543 26L558 14L572 7L590 2L605 0L620 1L639 4L652 9L666 17L928 206L941 216L953 229L969 250L982 273L992 297L998 323L1000 350L998 376L992 402L983 427L969 450L954 471L941 484L920 500L897 512L873 522L855 527L829 530L811 530L793 528L777 525L760 520L743 513L728 505L712 494L699 483L685 469L591 432L574 423L556 407L542 387L533 364L530 340L533 315L542 292L556 272L575 257Z"/><path class="sk" d="M342 143L-71 50L-82 45L-91 38L-99 29L-105 19L-109 9L-111 -3L-111 -15L-109 -27L-104 -38L-97 -48L-89 -56L-79 -63L-68 -67L-56 -70L-46 -70L368 -27L633 5L648 10L664 18L676 28L688 41L698 58L704 72L707 90L708 105L705 124L698 142L688 159L675 173L660 184L643 192L624 197L605 198L590 196Z"/><path class="nl2" d="M-94 -15L-95 1L-91 10L-83 18L-78 21L-64 26L-37 30L-28 31L-15 29L-6 24L-2 21L3 10L6 -9L6 -15L2 -25L-5 -32L-11 -35L-25 -40L-52 -45L-60 -45L-73 -43L-83 -39L-87 -35L-92 -25Z"/><circle class="dt" cx="0" cy="-0" r="36"/><path class="air" d="M-30 -60C-230 -110 -230 -230 -60 -215" marker-end="url(#aho)"/><text class="lb" x="-175" y="-205" text-anchor="end">A</text><text class="lb" x="215" y="-265">G♯</text></svg><figcaption><i>✗</i><span><b>Straight across.</b> The keys are out of reach, so the finger has to leave its hole and jump.</span></figcaption></figure></div>
+    <div class="host" id="hostI"></div>
+    <div class="story"><ol id="indexS"></ol><button type="button" class="go" data-run="index" aria-pressed="false">Play the movement</button><p class="pr"><b>Practise:</b> slur F♯4 to A4 and back, slowly. Then start from E4, D4 and C4, adding one finger each time. Nothing should sound in between.</p></div>
+  </section>
+  <section class="lesson" id="thumb">
+    <header class="lead"><h2>Left thumb: rock, don’t lift</h2><p>The thumb has two jobs: the hole at the back and the register key just above it. For every note of the clarion register it does <b>both at once</b>. So it has to rock from one to the other without ever leaving the hole.</p></header>
+    <div class="pair"><figure class="good"><svg viewBox="-560 -430 1060 690" role="img" aria-label="Back view: the left thumb lies at a slant with its tip just under the register key"><rect class="wd" x="-145" y="-560" width="290" height="960"/><circle class="rg" cx="0" cy="-50" r="54"/><circle class="hl" cx="0" cy="-50" r="38"/><path class="sv" d="M10 -560H28V-320H10Z"/><path class="sv" d="M20 -335L23 -332L27 -323L44 -257L50 -233L51 -211L48 -190L42 -174L34 -162L25 -156L20 -155L15 -156L6 -162L-2 -174L-8 -190L-11 -211L-10 -233L-4 -257L13 -323L17 -332Z"/><path class="sk" d="M-738 274L-436 222L-430 220L-199 67L-50 -126L-40 -136L-31 -143L-16 -151L-0 -156L16 -157L33 -155L48 -151L63 -143L75 -132L86 -119L95 -101L99 -81L99 -60L93 -41L-49 201L-66 218L-324 426L-345 437L-652 559L-672 566L-686 569L-708 571L-724 570L-745 566L-766 559L-785 550L-798 541L-815 526L-829 510L-844 485L-854 458L-858 429L-857 399L-850 371L-838 344L-820 320L-798 300L-772 285L-753 277Z"/><path class="nl2" d="M51 -125L33 -135L21 -136L9 -132L3 -128L-10 -115L-27 -89L-32 -81L-36 -66L-35 -53L-33 -47L-24 -37L-4 -23L4 -20L16 -19L28 -23L34 -26L47 -39L64 -66L69 -74L73 -89L72 -101L70 -107L61 -118Z"/><circle class="dt" cx="0" cy="-50" r="36"/><path class="gh" d="M20 -335L23 -332L27 -323L44 -257L50 -233L51 -211L48 -190L42 -174L34 -162L25 -156L20 -155L15 -156L6 -162L-2 -174L-8 -190L-11 -211L-10 -233L-4 -257L13 -323L17 -332Z"/><path class="air in" d="M150 -75C215 -125 200 -215 90 -230" marker-end="url(#ahi)"/><text class="lb" x="185" y="-300">register key</text></svg><figcaption><i>✓</i><span><b>At a slant,</b> pointing between 1 and 2 o’clock as you look at it. The pad seals the hole and the tip waits just under the key.</span></figcaption></figure><figure class="bad"><svg viewBox="-560 -430 1060 690" role="img" aria-label="Back view: the left thumb lies straight across, so it must lift off its hole to reach the register key"><rect class="wd" x="-145" y="-560" width="290" height="960"/><circle class="rg" cx="0" cy="-50" r="54"/><circle class="hl" cx="0" cy="-50" r="38"/><path class="sv" d="M10 -560H28V-320H10Z"/><path class="sv" d="M20 -335L23 -332L27 -323L44 -257L50 -233L51 -211L48 -190L42 -174L34 -162L25 -156L20 -155L15 -156L6 -162L-2 -174L-8 -190L-11 -211L-10 -233L-4 -257L13 -323L17 -332Z"/><path class="sk" d="M-857 152L-886 148L-908 141L-933 127L-951 113L-970 92L-985 67L-994 45L-999 17L-999 -13L-994 -41L-982 -68L-970 -87L-950 -109L-927 -126L-907 -136L-880 -145L-864 -147L-843 -148L-527 -133L-210 -143L63 -136L75 -134L88 -129L99 -124L111 -114L120 -106L127 -95L134 -81L137 -69L139 -52L137 -36L133 -20L125 -6L115 7L102 18L88 25L72 30L-198 57L-513 96L-827 151Z"/><path class="nl2" d="M118 -54L117 -66L113 -80L109 -85L99 -92L84 -96L74 -97L43 -96L25 -92L19 -89L9 -81L3 -70L2 -62L3 -38L7 -24L11 -19L21 -12L36 -8L46 -7L77 -8L95 -12L101 -15L111 -23L117 -34Z"/><circle class="dt" cx="0" cy="-50" r="36"/><path class="air" d="M95 -130C225 -165 225 -270 80 -262" marker-end="url(#aho)"/><text class="lb" x="185" y="-300">register key</text></svg><figcaption><i>✗</i><span><b>Straight across.</b> The tip is nowhere near the key, so the thumb must lift and uncovers its hole.</span></figcaption></figure></div>
+    <div class="host" id="hostT"></div>
+    <div class="story"><ol id="thumbS"></ol><button type="button" class="go" data-run="thumb" aria-pressed="false">Play the movement</button><p class="pr"><b>Practise:</b> hold C4 and rock the thumb on and off the key. C4 and G5 should answer each other with no gap and no squeak.</p></div>
+  </section>
 </section>
 <template id="tpl"><div id="stage"><div class="wait">Loading the 3D hands…</div><svg class="lines" aria-hidden="true"></svg><div class="hole" role="status"><canvas class="foot" width="186" height="186" aria-hidden="true"></canvas><div><b></b><span></span></div></div><div class="key" hidden><i></i>closed<i class="o"></i>open</div><button class="inset" type="button" hidden aria-label="Swap front and back view"><span></span></button></div></template>
 <footer>Fingering drawings from Yamaha's public clarinet fingering chart; break-shortcut drawings adapted from them (resonance fingerings after Daniel Bonade). Range: written E3 to A6.</footer>
@@ -317,10 +346,11 @@ const TFING={"66":["L1 R1 R2 R3 F"],"67":["R1 R2 R3 F","L2 R1 R2 R3 F"],"68":["G
 function makeHands(stage,MODES,VIEWS,calm){
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 // where each finger lands for each key: x, y, z
-const KEYS={A:[.1,-24.75,1.98],Gs:[.55,-25.15,2.1],L1:[0,-26.5,1.72],L2:[0,-29.5,1.72],L3:[0,-31.95,1.72],LS:[.3,-30.9,1.86],LCs:[.75,-33.15,1.84],
+const KEYS={A:[0,-26.28,1.92],Gs:[.1,-26.36,1.9],Ax:[.1,-24.75,1.98],L1:[0,-26.5,1.72],L2:[0,-29.5,1.72],L3:[0,-31.95,1.72],LS:[.3,-30.9,1.86],LCs:[.75,-33.15,1.84],
  LF:[1.95,-33.8,1.2],LE:[1.2,-35.2,1.58],LFs:[1.9,-35.6,1.05],S1:[-1.75,-35.45,1.3],S2:[-1.75,-34.5,1.3],S3:[-1.75,-33.65,1.3],
  R1:[0,-37.6,1.72],R2:[0,-40.25,1.72],RS:[-.1,-41.65,1.86],R3:[0,-42.75,1.72],Ab:[-.75,-44.4,1.86],F:[-.75,-45.8,1.86],Fs:[-2.62,-44.02,1.02],E:[-2.62,-45.42,1.02],LAb:[1.68,-37.05,1.5]};
-const LI=[['A','Gs','L1'],['L2'],['L3','LS'],['LCs','LF','LE','LFs','LAb']],RI=[['R1','S1','S2','S3'],['R2'],['R3','RS'],['Ab','F','E','Fs']];
+const ROLL={A:[.55,.17],Gs:[.36,.1]}, DOT={A:[.08,-25.3,2.1],Gs:[1.42,-25,1.9]};  // [finger, wrist] in radians; where the side of the finger touches
+const LI=[['A','Gs','Ax','L1'],['L2'],['L3','LS'],['LCs','LF','LE','LFs','LAb']],RI=[['R1','S1','S2','S3'],['R2'],['R3','RS'],['Ab','F','E','Fs']];
 /* ---------- hands: one signed-distance skin per hand, then bones ---------- */
 const TOP=1.72, R=1.45, HOLE=[.36,.38,.33,.38,.40,.45];
 const LEN=[[4.5,2.7,2.2],[4.9,3,2.3],[4.6,2.8,2.3],[3.7,2.1,2]];
@@ -341,8 +371,9 @@ function pose(f,m,lift){
   if(lift){const s=new THREE.Vector3().crossVectors(h,Z).normalize();for(let i=1;i<4;i++)pts[i].sub(f.M).applyAxisAngle(s,lift).add(f.M)}
   return pts;
 }
-function frames(pts){ // one basis per phalanx, sharing a side axis
+function frames(pts,roll,P){ // one basis per phalanx, sharing a side axis
   const out=[], s=new THREE.Vector3().crossVectors(V(pts[3].x-pts[0].x,pts[3].y-pts[0].y,0),Z).normalize();
+  if(roll){const ax=P.clone().sub(pts[0]).normalize();for(let i=1;i<4;i++)pts[i].sub(pts[0]).applyAxisAngle(ax,roll).add(pts[0]);s.applyAxisAngle(ax,roll)}
   for(let i=0;i<3;i++){const u=pts[i+1].clone().sub(pts[i]).normalize(), v=new THREE.Vector3().crossVectors(s,u).normalize();
     out.push(new THREE.Matrix4().makeBasis(u,v,s).setPosition(pts[i]))}
   return out;
@@ -355,10 +386,10 @@ const group=(ps,k,x,y,z)=>{let d=sd(ps[0],x,y,z);for(let i=1;i<ps.length;i++)d=s
 function tipPrims(E,u,v,s,g){return [-.16,.16].map(o=>cone(E.clone().addScaledVector(u,-1*g).addScaledVector(v,-.14*g).addScaledVector(s,o*g),E.clone().addScaledVector(u,-.27*g).addScaledVector(v,-.14*g).addScaledVector(s,o*g),.6*g,.57*g))}
 
 function makeHand(sx,y0,holes,pinky,thumb){
-  const H={sx,f:[],holes};
+  const H={sx,f:[],holes,wrist:0,wristTo:0,sleeve:[]};
   const LH=sx>0, Mx=6.1*sx, my=LH?[3,.65,-1.75,-4.6]:[1.5,-.85,-3.1,-5], mz=[1,1.25,1,.4];
   const tg=[...holes.map(y=>V(0,y,TOP)),pinky];
-  for(let i=0;i<4;i++)H.f.push({M:V(Mx,y0+my[i],mz[i]),P:tg[i].clone(),to:tg[i].clone(),home:tg[i].clone(),on:0,onTo:0,len:LEN[i],g:i==3?.88:1,lift:0,goal:0});
+  for(let i=0;i<4;i++)H.f.push({M:V(Mx,y0+my[i],mz[i]),P:tg[i].clone(),to:tg[i].clone(),home:tg[i].clone(),on:0,onTo:0,len:LEN[i],g:i==3?.88:1,roll:0,rollTo:0,dp:tg[i].clone(),dt:tg[i].clone(),lift:0,goal:0});
   for(const f of H.f){const g=f.g,p=pose(f,MODES.pads,0);f.rest=p;f.now=p;f.fr=frames(p);f.inv=f.fr.map(m=>m.clone().invert());
     const b=[0,1,2].map(i=>new THREE.Vector3().setFromMatrixColumn(f.fr[2],i));
     f.pr=[cone(p[0],p[1],.98*g,.86*g),cone(p[1],p[2],.86*g,.74*g),cone(p[2],p[3],.74*g,.62*g),...tipPrims(p[3],b[0],b[1],b[2],g)]}
@@ -428,17 +459,21 @@ function makeHand(sx,y0,holes,pinky,thumb){
 const tube=x=>Math.abs(x)<R?Math.sqrt(R*R-x*x):-9;
 const backFloor=(t,x,y)=>t.hole&&Math.hypot(x,y-t.y)<.68?t.z:tube(x);
 function skin(H,mode){
-  for(const f of H.f){f.now=pose(f,mode,f.lift);f.cur=frames(f.now);f.m=f.cur.map((m,i)=>m.clone().multiply(f.inv[i]).elements)}
+  const I0=H.f[0],pm=new THREE.Matrix4();
+  if(H.wrist){const ax=I0.home.clone().sub(I0.M).normalize();pm.makeTranslation(-I0.M.x,-I0.M.y,-I0.M.z).premultiply(new THREE.Matrix4().makeRotationAxis(ax,H.wrist)).premultiply(new THREE.Matrix4().makeTranslation(I0.M.x,I0.M.y,I0.M.z))}
+  const g=pm.elements,turned=H.wrist||H.was;H.was=H.wrist;for(const o of H.sleeve||[])o.matrix.copy(o.userData.m).premultiply(pm);
+  for(const f of H.f){f.now=pose({...f,M:f.M.clone().applyMatrix4(pm)},mode,f.lift);f.cur=frames(f.now,f.roll,f.P);f.m=f.cur.map((m,i)=>m.clone().multiply(f.inv[i]).elements)}
   const t=H.thumb;let tm=null;
   if(t.hole){const A=new THREE.Matrix4().makeTranslation(-t.piv.x,-t.piv.y,-t.piv.z),B=new THREE.Matrix4().makeRotationAxis(t.sax,t.off),D=new THREE.Matrix4().makeRotationZ(-t.up),G=new THREE.Matrix4().makeTranslation(t.ax.x*t.slide,t.ax.y*t.slide,0);
     t.m=A.premultiply(B).premultiply(D).premultiply(new THREE.Matrix4().makeTranslation(t.piv.x,t.piv.y,t.piv.z)).premultiply(G);tm=t.m.elements;
     if(t.nail)t.nail.matrix.copy(t.fr).premultiply(t.m)}
   const p=H.geo.attributes.position.array,q=H.P0;
-  for(let i=0;i<H.N;i++){const c=H.ch[i],o=i*3;if(c<0)continue;const x=q[o],y=q[o+1],z=q[o+2];
-    if(c==4){const k=H.w[i*4+1],j=1-k,e=tm,X=x*j+k*(e[0]*x+e[4]*y+e[8]*z+e[12]),Y=y*j+k*(e[1]*x+e[5]*y+e[9]*z+e[13]);let W=z*j+k*(e[2]*x+e[6]*y+e[10]*z+e[14]);
+  for(let i=0;i<H.N;i++){const c=H.ch[i],o=i*3;if(c<0&&!turned)continue;const x=q[o],y=q[o+1],z=q[o+2];
+    const bx=g[0]*x+g[4]*y+g[8]*z+g[12],by=g[1]*x+g[5]*y+g[9]*z+g[13],bz=g[2]*x+g[6]*y+g[10]*z+g[14];if(c<0){p[o]=bx;p[o+1]=by;p[o+2]=bz;continue}
+    if(c==4){const k=H.w[i*4+1],j=1-k,e=tm,X=bx*j+k*(e[0]*x+e[4]*y+e[8]*z+e[12]),Y=by*j+k*(e[1]*x+e[5]*y+e[9]*z+e[13]);let W=bz*j+k*(e[2]*x+e[6]*y+e[10]*z+e[14]);
       if(W<0){const fl=backFloor(t,X,Y);if(W>-fl)W=-fl}p[o]=X;p[o+1]=Y;p[o+2]=W;continue}
     const f=H.f[c];
-    let w=H.w[i*4],X=x*w,Y=y*w,W=z*w;
+    let w=H.w[i*4],X=bx*w,Y=by*w,W=bz*w;
     for(let b=0;b<3;b++){w=H.w[i*4+b+1];if(w<1e-3)continue;const e=f.m[b];X+=w*(e[0]*x+e[4]*y+e[8]*z+e[12]);Y+=w*(e[1]*x+e[5]*y+e[9]*z+e[13]);W+=w*(e[2]*x+e[6]*y+e[10]*z+e[14])}
     if(W>0){const fl=Math.hypot(X-f.P.x,Y-f.P.y)<.68?f.P.z:tube(X);if(W<fl)W=fl}
     p[o]=X;p[o+1]=Y;p[o+2]=W}
@@ -559,7 +594,7 @@ put(null,new THREE.BoxGeometry(.85,2.5,.14),0,-36.5,-1.5);for(const y of[-35.6,-
 
 // skin, nails, sleeves
 function nail(g,r0){const A=[],I=[],n=14,m=12;for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const t=i/n*2-1,w=Math.pow(Math.max(0,1-Math.pow(Math.abs(t),3.2)),.45),a=(j/m*2-1)*w*.9;
-  const r=(r0+.035-.05*Math.pow(Math.abs(a),3)-(t>0?.03*t:.02*-t))*g;A.push(t*.56*g,Math.cos(a)*r,Math.sin(a)*r)}
+  const r=(r0+.06-.05*Math.pow(Math.abs(a),3)-(t>0?.03*t:.02*-t))*g;A.push(t*.56*g,Math.cos(a)*r,Math.sin(a)*r)}
   for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*(m+1)+j,b=a+m+1;I.push(a,a+1,b,b,a+1,b+1)}
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(A,3));G.setIndex(I);G.computeVertexNormals();return G}
 for(const H of[L,Rr]){
@@ -567,7 +602,7 @@ for(const H of[L,Rr]){
   H.f.forEach(f=>{const g=nail(f.g,.645);g.translate(f.len[2]-.12*f.g,0,0);f.nail=add(g,nailM.clone());f.nail.matrixAutoUpdate=false;f.nail.frustumCulled=false;f.nail.castShadow=false});
   const g=nail(1.16,.64);g.translate(2.6-.12,0,0);const t=H.thumb.nail=add(g,nailM.clone());t.matrixAutoUpdate=false;t.matrix.copy(H.thumb.fr);t.castShadow=false;
   const{W,arm}=H.arm,q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),arm);
-  for(const[a,l,r1,r2,m]of[[4.6,1.6,2.55,2.5,cuff],[5.4,13,2.95,3.9,cloth]]){const o=add(new THREE.CylinderGeometry(r2,r1,l,48,1,false),m);o.quaternion.copy(q);o.position.copy(W).addScaledVector(arm,a+l/2);o.scale.x=.9}
+  for(const[a,l,r1,r2,m]of[[4.6,1.6,2.55,2.5,cuff],[5.4,13,2.95,3.9,cloth]]){const o=add(new THREE.CylinderGeometry(r2,r1,l,48,1,false),m);o.quaternion.copy(q);o.position.copy(W).addScaledVector(arm,a+l/2);o.scale.x=.9;o.updateMatrix();o.matrixAutoUpdate=false;o.userData.m=o.matrix.clone();H.sleeve.push(o)}
 }
 
 
@@ -587,17 +622,17 @@ function footprint(H){
 const flat=(c,o)=>new THREE.MeshBasicMaterial({color:C(c),transparent:true,opacity:o,depthTest:false,depthWrite:false,toneMapped:false,side:2});
 const mark=(r,back)=>{const g=new THREE.Group(),m=[new THREE.Mesh(new THREE.CircleGeometry(r,40),flat('#e0162f',.82)),new THREE.Mesh(new THREE.RingGeometry(r,r+.09,40),flat('#ffffff',1))];
   m.forEach((o,i)=>{o.renderOrder=20+i;o.userData.o=o.material.opacity;g.add(o)});g.userData.back=back;g.visible=false;sc.add(g);return g};
-const dots=[...L.f,...Rr.f].map(f=>[f,'on',mark(.42,false),()=>f.P]),T0=V(0,-26,-1.7),R0=V(-.2,-24.55,-2);
+const dots=[...L.f,...Rr.f].map(f=>[f,'on',mark(.42,false),()=>f.dp]),T0=V(0,-26,-1.7),R0=V(-.2,-24.55,-2);
 dots.push([L.thumb,'on',mark(.42,true),()=>T0],[L.thumb,'reg',mark(.36,true),()=>R0]);
 const rings=[...L.holes.map((y,i)=>['L'+(i+1),y]),...Rr.holes.map((y,i)=>['R'+(i+1),y]),['T',-26]].map(([k,y])=>{const o=new THREE.Mesh(new THREE.RingGeometry(.43,.52,40),flat('#ffffff',.95)),b=k=='T';o.position.set(0,y,b?-1.7:1.75);o.renderOrder=19;o.userData={k,back:b,show:false};o.visible=false;sc.add(o);return o});
 function moveDots(){for(const[o,k,g,at]of dots){const v=o[k];g.userData.show=v>.02;g.position.copy(at());g.scale.setScalar(1+.9*(1-v));g.children.forEach(m=>m.material.opacity=m.userData.o*v)}}
 const facing=c=>{for(const g of[...dots.map(d=>d[2]),...rings])g.visible=!!g.userData.show&&(c.position.z-g.position.z)*(g.userData.back?-1:1)>Math.abs(c.position.x-g.position.x)*.25};
 /* ---- state ---- */
-let mode='pads',view='both',play=false,cur={...MODES.pads},fly=null,dirty=true,last=0,clock=0,see=1,seeGoal=1,warm=3,note=null,T=[];
+let mode='pads',view='both',play=false,cur={...MODES.pads},fly=null,dirty=true,last=0,clock=0,see=1,seeGoal=1,warm=3,note=null,lesson=false,T=[];
 const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=!calm;ctl.dampingFactor=.09;ctl.minDistance=12;ctl.maxDistance=190;ctl.enablePan=false;
 const place=(v,c=cam)=>{const t=V(...v.t),tan=Math.tan(c.fov*Math.PI/360),d=Math.max(v.h/tan,v.w/tan/c.aspect);return{t,p:V(...v.d).normalize().multiplyScalar(d).add(t)}};
 function go(v,now){view=v;const g=place(VIEWS[v]);if(now||calm){ctl.target.copy(g.t);cam.position.copy(g.p);fly=null}else fly={a:cam.position.clone().sub(ctl.target),ta:ctl.target.clone(),b:g.p.clone().sub(g.t),tb:g.t,t:0};
-  tags();dirty=true;warm=3;q('.hole').hidden=!!note||v=='back'||v=='all';q('.inset').hidden=q('.key').hidden=!note;q('.inset span').textContent=v=='noteBack'?'Front':'Thumb, from behind'}
+  tags();dirty=true;warm=3;q('.hole').hidden=!!note||v=='back'||v=='all';q('.inset').hidden=!note||lesson;q('.key').hidden=!note;q('.inset span').textContent=v=='noteBack'?'Front':'Thumb, from behind'}
 function tags(){T.forEach(t=>{t.e.remove();t.p.remove();t.l.remove()});T=VIEWS[view].tags.map(([s,at,o])=>{const e=document.createElement('div'),p=document.createElement('div'),l=document.createElementNS('http://www.w3.org/2000/svg','line');
   e.className='tag';e.textContent=typeof s=='function'?s(mode):s;p.className='pin';q('.lines').append(l);stage.append(p,e);return{e,p,l,at,o}})}
 function drawTags(){const w=stage.clientWidth,h=stage.clientHeight;for(const t of T){const a=t.at(L,mode),s=(a.isVector3?a.clone():V(...a)).project(cam),x=(s.x+1)/2*w,y=(1-s.y)/2*h,bw=t.e.offsetWidth,bh=t.e.offsetHeight;
@@ -605,12 +640,13 @@ function drawTags(){const w=stage.clientWidth,h=stage.clientHeight;for(const t o
   for(const[k,v]of Object.entries({x1:x,y1:y,x2:X+bw/2,y2:Y+bh/2}))t.l.setAttribute(k,v);const o=fly?0:1;t.e.style.opacity=t.p.style.opacity=t.l.style.opacity=o}}
 const REST={L:['L1','L2','L3','LE'],R:['R1','R2','R3','F']};
 // put every finger where this fingering needs it; null = the resting hands of the Hand position page
-function setKeys(keys){note=keys;const on=new Set(keys||[]);
+function setKeys(keys,close){note=keys;lesson=!!close;const on=new Set(keys||[]);
   for(const[H,G,rest]of[[L,LI,REST.L],[Rr,RI,REST.R]])H.f.forEach((f,i)=>{const hit=keys?G[i].filter(k=>on.has(k)):[rest[i]];
     f.to.set(0,0,0);if(hit.length){hit.forEach(k=>f.to.add(V(...KEYS[k])));f.to.multiplyScalar(1/hit.length)}else f.to.copy(f.home);
-    f.goal=hit.length?0:i==3?.18:.23;f.onTo=keys&&hit.length?1:0});
+    f.goal=hit.length?0:i==3?.18:.23;f.onTo=keys&&hit.length?1:0;f.dt.copy(f.to);if(hit.length==1&&DOT[hit[0]])f.dt.set(...DOT[hit[0]]);
+    const w=ROLL[hit[0]];if(H==L&&!i){f.rollTo=w?w[0]:0;H.wristTo=w?w[1]:0}});
   const t=L.thumb,h=on.has('T'),r=on.has('R');t.offTo=!keys||h?0:r?.035:.15;t.upTo=!keys?0:h?(r?.02:0):r?.05:0;t.slideTo=keys&&r?(h?.26:.85):0;t.onTo=keys&&h?1:0;t.regTo=keys&&r?1:0;for(const o of rings)o.userData.show=!!keys&&!on.has(o.userData.k);
-  for(const k in K)for(const o of K[k]){const l=on.has(k);o.material.color.copy(l?lit:o.userData.c);if('metalness' in o.material)o.material.metalness=l?.15:o.userData.m}
+  for(const k in K)for(const o of K[k]){const l=on.has(k)||k=='A'&&on.has('Ax');o.material.color.copy(l?lit:o.userData.c);if('metalness' in o.material)o.material.metalness=l?.15:o.userData.m}
   dirty=true;warm=3}
 const cam2=new THREE.PerspectiveCamera(28,1,1,400);
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();go(view,true);warm=3};
@@ -622,7 +658,8 @@ function tick(ms){
   const ease=(o,k,to,r,eps=5e-4)=>{const d=to-o[k];if(!d)return;o[k]=Math.abs(d)<eps?to:o[k]+d*r;dirty=true};
   for(const k of['p','off','press','rc','k'])ease(cur,k,MODES[mode][k],e,1e-3);
   if(play&&!note){clock+=dt;const all=[...L.f.slice(0,3),...Rr.f.slice(0,3)],s=Math.floor(clock/.55)%12,n=s<6?s:12-s;all.forEach((f,i)=>f.goal=i>=n?.15:0)}
-  for(const H of[L,Rr])for(const f of H.f){ease(f,'lift',f.goal,e2);ease(f,'on',f.onTo,e2,.01);for(const a of['x','y','z'])ease(f.P,a,f.to[a],e2,2e-3)}
+  for(const H of[L,Rr])for(const f of H.f){ease(f,'lift',f.goal,e2);ease(f,'on',f.onTo,e2,.01);ease(f,'roll',f.rollTo,e2,2e-3);for(const a of['x','y','z']){ease(f.P,a,f.to[a],e2,2e-3);ease(f.dp,a,f.dt[a],e2,2e-3)}}
+  ease(L,'wrist',L.wristTo,e2,1e-3);
   const t=L.thumb;ease(t,'up',t.upTo,e2);ease(t,'slide',t.slideTo,e2);ease(t,'off',t.offTo,e2);ease(t,'on',t.onTo,e2,.01);ease(t,'reg',t.regTo,e2,.01);
   if(see!=seeGoal){see=Math.abs(see-seeGoal)<.005?seeGoal:see+(seeGoal-see)*e;skinM.opacity=see;for(const H of[L,Rr]){H.f.forEach(f=>f.nail.material.opacity=see);H.thumb.nail.material.opacity=see}warm=3}
   if(dirty||fly)warm=3;
@@ -631,7 +668,7 @@ function tick(ms){
     ctl.target.lerpVectors(fly.ta,fly.tb,k);cam.position.setFromSpherical(new THREE.Spherical(mix(A.radius,B.radius,k),mix(A.phi,B.phi,k),A.theta+dth*k)).add(ctl.target);if(fly.t>=1)fly=null}
   if(ctl.update())warm=3;if(warm--<1){warm=0;return}
   const w=stage.clientWidth,h=stage.clientHeight;aim({t:ctl.target,p:cam.position});ren.setViewport(0,0,w,h);ren.setScissorTest(false);facing(cam);ren.render(sc,cam);
-  if(note){const b=q('.inset'),x=b.offsetLeft+2,y=b.offsetTop+2,W=b.clientWidth,Hh=b.clientHeight,g=place(view=='noteBack'?VIEWS.note:VIEWS.thumb,Object.assign(cam2,{aspect:W/Hh}));
+  if(note&&!lesson){const b=q('.inset'),x=b.offsetLeft+2,y=b.offsetTop+2,W=b.clientWidth,Hh=b.clientHeight,g=place(view=='noteBack'?VIEWS.note:VIEWS.thumb,Object.assign(cam2,{aspect:W/Hh}));
     cam2.position.copy(g.p);cam2.lookAt(g.t);cam2.updateProjectionMatrix();aim(g);ren.setViewport(x,h-y-Hh,W,Hh);ren.setScissor(x,h-y-Hh,W,Hh);ren.setScissorTest(true);facing(cam2);ren.render(sc,cam2);ren.setScissorTest(false)}
   drawTags();
 }
@@ -700,6 +737,8 @@ const VIEWS3={
  right:{name:'Right',note:'The ring finger has the lowest, largest hole, so check it first when low notes fail. Don’t hook the index under the side key.',t:[-1.8,-40.6,1],d:[.3,.25,1],w:7.5,h:8,tags:[['Largest hole',()=>[0,-42.75,2.6],[74,-34]],['Side keys',()=>[-2.3,-34.5,.8],[-50,-60]]]},
  back:{name:'Thumbs',note:'Left thumb: long and relaxed, lying up the clarinet with its pad on the hole and its tip just under the register key, so it only has to roll. Right thumb: rest sits between nail and first joint; it carries weight but doesn’t grip.',t:[0,-32.6,-1.5],d:[.05,.1,-1],w:8,h:11.8,tags:[['Register key',()=>[-.2,-23.9,-2],[62,-46]],['Thumb rest',()=>[.5,-37.5,-2.8],[-84,-50]]]},
  all:{name:'Whole',note:'A standard 17-key, 6-ring Boehm clarinet. The right thumb carries its weight; the mouthpiece steadies the top.',t:[0,-33,0],d:[.3,.06,1],w:11,h:35,tags:[]},
+ roll:{t:[3.1,-26.5,0],d:[-.2,.24,1],w:5.9,h:5.5,tags:[]},
+ rock:{t:[.9,-26.1,-1.8],d:[.12,.1,-1],w:3.6,h:3.7,tags:[]},
  note:{t:[.3,-35.1,0],d:[.1,.08,1],w:8,h:13,tags:[]},
  noteBack:{t:[0,-33,-1.5],d:[.05,.1,-1],w:8.5,h:13,tags:[]},
  thumb:{t:[.5,-25.9,-1.8],d:[.1,.1,-1],w:3.4,h:3.4}};
@@ -708,21 +747,45 @@ function load3D(){ // three.js is fetched only the first time the hands are show
     await add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
     await add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
     await new Promise(r=>setTimeout(r,40)); })(); }
-async function show3D(keys){ // keys = a fingering, or null for the Hand position page
+async function show3D(keys,at){ // keys = a fingering, or null for the Hand position page
   let st=$('stage'); if(!st){st=$('tpl').content.firstElementChild.cloneNode(true); st.addEventListener('pointerdown',e=>e.stopPropagation());}
-  const host=$(keys?'hostN':'hostB'), moved=st.parentNode!==host; if(moved) host.append(st);
-  show3D.want=keys;
+  const host=$(at?at.host:keys?'hostN':'hostB'), moved=st.parentNode!==host; if(moved) host.append(st);
+  show3D.want=[keys,at];
   try{ await load3D(); if(!H3){H3=makeHands(st,MODES3,VIEWS3,matchMedia('(prefers-reduced-motion:reduce)').matches); st.querySelector('.wait').hidden=true;} }
   catch(e){ loading=null; st.querySelector('.wait').hidden=false; st.querySelector('.wait').textContent='The 3D hands couldn’t load. Check your connection and try again; the chart still works offline.'; return; }
-  const k=show3D.want, basics=k===null; H3.lever(eb); H3.setKeys(k); H3.setMode(basics?mode3:'pads');
-  if(moved||show3D.b!==basics){H3.view(basics?view3:'note',true); show3D.b=basics;} }
+  const [k,w]=show3D.want, v=w?w.view:k===null?view3:'note'; H3.lever(eb&&!w); H3.setKeys(k,!!w); H3.setMode(k===null?mode3:'pads');
+  if(moved||show3D.v!==v&&(w||show3D.w)||show3D.b!==(k===null)) H3.view(v,true); show3D.v=v; show3D.w=!!w; show3D.b=k===null; }
 const press=(id,k)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===k)};
 const seg=(id,o,f)=>{$(id).innerHTML=Object.entries(o).filter(([,v])=>v.name).map(([k,v])=>`<button type="button" data-k="${k}">${v.name}</button>`).join('');$(id).onclick=e=>{const k=e.target.dataset.k;if(k)f(k)}};
 const setMode=m=>{mode3=m;$('say').textContent=MODES3[m].say;press('modes',m);H3&&H3.setMode(m)}, setView=v=>{view3=v;$('note').textContent=VIEWS3[v].note;press('views',v);H3&&H3.view(v)};
-function route(){ const b=location.hash==='#hands'; document.body.classList.toggle('basics',b);
-  const l=document.querySelector('.top .lnk'); l.textContent=b?'← Fingerings':'Hand position'; l.hash=b?'finder':'hands';
+// ---- the two stories: left wrist and index, left thumb ----
+const STORY={
+ index:{host:'hostI',view:'roll',at:0,steps:[
+  {t:'Set the wrist',n:'E4',k:'T L1',d:'Bring the hand in from slightly below, with the wrist tilted but never collapsed. The index crosses the clarinet at a slant: pad on its hole, side almost touching both keys.'},
+  {t:'Roll up to A',n:'A4',k:'A',d:'Wrist and finger turn together, a little, as if starting to turn a doorknob. The finger rocks onto its side, and that side leans on the A key. The fingertip stays just over its hole.'},
+  {t:'Roll to G♯',n:'G♯4',k:'Gs',d:'The same roll, a touch smaller. This time it’s the side of the finger further back, near the middle knuckle, that leans on the key.'},
+  {t:'Roll back',n:'F♯4',k:'L1',d:'Undo the roll. The pad drops straight onto the hole, because it never really left.'},
+  {t:'The jump',n:'A4',k:'Ax',no:1,d:'The finger lifts off and lands on the A key with its pad. It has to travel there and back, so you hear a hiccup or a stray note, above all when crossing the break.'}]},
+ thumb:{host:'hostT',view:'rock',at:0,steps:[
+  {t:'Lay it at a slant',n:'F4',k:'T',d:'Thumb long and relaxed, pad on the hole. The tip just reaches the bottom of the register key without pressing it.'},
+  {t:'Rock onto the key',n:'C6',k:'T R',d:'Roll the tip up a few millimetres, until its edge presses the very end of the key. The pad still seals the hole. That alone turns F4 into C6.'},
+  {t:'Register key alone',n:'B♭4',k:'R A',d:'Only for the throat B♭. The thumb leaves its hole and just the tip presses the key, while the index rolls to A.'},
+  {t:'Hover when it’s free',n:'G4',k:'',d:'On open G, G♯ and A the thumb has nothing to press. Let it float close to its hole. Don’t rest it on the wood or let it wander off.'},
+  {t:'The lift',n:'G5',k:'R L1 L2 L3',no:1,d:'The thumb hops up to the key and uncovers its hole. The note cracks or squeaks instead of speaking.'}]}};
+let here=null, run=null;
+function stop(){clearInterval(run);run=null;document.querySelectorAll('[data-run]').forEach(b=>{b.setAttribute('aria-pressed',false);b.textContent='Play the movement'})}
+function tell(id,i){const s=STORY[id];if(i!==undefined)s.at=i;here=id;[...$(id+'S').children].forEach((li,j)=>li.firstElementChild.setAttribute('aria-pressed',j===s.at));show3D(s.steps[s.at].k.split(' ').filter(Boolean),{host:s.host,view:s.view})}
+for(const id in STORY){$(id+'S').innerHTML=STORY[id].steps.map((x,i)=>`<li class="${x.no?'no':''}"><button type="button" data-i="${i}" aria-pressed="${!i}"><b>${x.no?'✗ ':''}${x.t}</b><em>${x.n}</em><span>${x.d}</span></button></li>`).join('');
+  $(id+'S').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();tell(id,+b.dataset.i);b.parentNode.scrollIntoView({block:'nearest'})}})}
+document.querySelectorAll('[data-run]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.run,on=run;stop();if(on&&here===id)return;const q=id==='index'?[0,1,3,2]:[0,1,0,2];let i=0;b.setAttribute('aria-pressed',true);b.textContent='Stop';tell(id,q[0]);run=setInterval(()=>tell(id,q[++i%q.length]),1500)}));
+document.querySelector('.jump').addEventListener('click',e=>{const g=e.target.dataset.go;if(g)$(g).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+const seen={hostB:0,hostI:0,hostT:0}, eye=new IntersectionObserver(es=>{for(const x of es)seen[x.target.id]=x.intersectionRatio*x.target.clientHeight;
+  if(!document.body.classList.contains('basics'))return;const top=Object.keys(seen).reduce((a,b)=>seen[b]>seen[a]?b:a);if(!seen[top])return;const id=top==='hostB'?null:top==='hostI'?'index':'thumb';if(id===here)return;if(run&&id!==here)stop();here=id;id?tell(id):show3D(null)},{threshold:[0,.2,.4,.6,.8,1]});
+for(const k in seen)eye.observe($(k));
+function route(){ stop(); const b=location.hash==='#hands'; document.body.classList.toggle('basics',b);
+  const l=document.querySelector('.top .lnk'); l.textContent=b?'← Fingerings':'Learn the basics'; l.hash=b?'finder':'hands';
   const on=id=>$(id).getAttribute('aria-pressed')==='true'; if(H3){H3.play(b&&on('play'));H3.xray(b&&on('xray'))}
-  if(b){scrollTo(0,0);show3D(null)} else render(true); }
+  if(b){scrollTo(0,0);setTimeout(()=>scrollTo(0,0));here=null;show3D(null)} else render(true); }
 
 function render(scroll){
   const e=DATA[cur-LO], d=shown(cur), black=BLACK.includes(d%12);
