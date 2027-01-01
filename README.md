@@ -13,4 +13,4 @@ A static, single-file HTML5 app: pick a note on a piano keyboard (or type `F#5`,
 
 Live: https://turbopape.github.io/clarinet-fingerings/
 
-Fingering drawings from Yamaha's public clarinet fingering chart.
+Fingering drawings from Yamaha's public clarinet fingering chart. Extra alternates (B4 and C5 trills with the top side key, F♯6 and G♯6 with side keys) after the Woodwind Fingering Guide, https://www.wfg.woodwind.org/
